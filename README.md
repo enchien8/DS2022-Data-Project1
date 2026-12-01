@@ -51,3 +51,7 @@ docker run --rm --mount "type=bind,source=$(pwd)/output,target=/output" ghcr.io/
 ```
 
 The tag workflow builds the image, runs its tests, and pushes it to GitHub Container Registry.
+
+## EC2 verification
+
+See the [EC2 run evidence](docs/ec2-run.md) for the image digest, test results, and saved host output.
