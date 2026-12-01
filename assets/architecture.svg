@@ -24,9 +24,9 @@
   </g>
   <g font-size="14" fill="#334155">
     <text x="80" y="237">data/readings.csv</text><text x="80" y="260">Solar meter readings</text>
-    <text x="294" y="237">Read CSV rows</text><text x="294" y="260">Check required fields</text>
-    <text x="494" y="237">Validate and deduplicate</text><text x="494" y="260">Normalize site names</text><text x="494" y="283">Sum Wh by date and site</text>
-    <text x="734" y="237">Write JSON</text><text x="734" y="260">Optionally write SQLite</text>
+    <text x="294" y="237">Read CSV rows</text><text x="294" y="260">Verify CSV fields</text>
+    <text x="494" y="237">Validate, deduplicate</text><text x="494" y="260">Normalize site names</text><text x="494" y="283">Sum Wh by date and site</text>
+    <text x="734" y="237">Write JSON</text><text x="734" y="260">Optional SQLite</text>
   </g>
   <g stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)">
     <path d="M230 239H271"/><path d="M430 239H471"/><path d="M670 239H711"/><path d="M807 300V382"/>

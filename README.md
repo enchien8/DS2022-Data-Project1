@@ -43,11 +43,11 @@ The host file `output/daily.sqlite` contains the `daily_generation` table, keyed
 
 ## Run the versioned registry image
 
-Once the `v1.0.0` tag has been published and the package is public, run the sample without building locally:
+The public `v1.0.0` image runs the sample without a local build. It targets Linux on x86-64. On ARM hosts such as Apple Silicon, Docker needs x86-64 emulation.
 
 ```sh
 mkdir -p output
-docker run --rm --mount "type=bind,source=$(pwd)/output,target=/output" ghcr.io/enchien8/ds2022-data-project1:v1.0.0
+docker run --rm --platform linux/amd64 --mount "type=bind,source=$(pwd)/output,target=/output" ghcr.io/enchien8/ds2022-data-project1:v1.0.0
 ```
 
 The tag workflow builds the image, runs its tests, and pushes it to GitHub Container Registry.

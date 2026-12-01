@@ -2,7 +2,7 @@
 
 On December 1, 2026, an Amazon Linux 2023 t3.micro in us-east-1 ran the public v1.0.0 image. The container wrote JSON and SQLite to the host bind mount at /opt/solar-etl/output. The saved JSON matches expected/daily.json.
 
-Project output excerpt from the EC2 system console:
+Project output excerpt from the EC2 system console, with duplicate cloud-init logging removed:
 
 ```text
 ghcr.io/enchien8/ds2022-data-project1@sha256:8358158864e5609cddbce837a0d0c42f24c955a2fa7975e0090127803d43fda1
@@ -10,8 +10,7 @@ ghcr.io/enchien8/ds2022-data-project1@sha256:8358158864e5609cddbce837a0d0c42f24c
 read=8 invalid=2 duplicates=1 written=4 elapsed_seconds=0.013
 + docker run --rm ghcr.io/enchien8/ds2022-data-project1:v1.0.0 python -m unittest discover -s tests -v
 test_complete_sample_matches_expected_output (test_etl.PipelineTests.test_complete_sample_matches_expected_output) ... ok
-test_database_matches_json_and_replaces_prior_rows (test_etl.PipelineTests.test_database_matches_json_and_replaces_prior_rows) ... [   76.994388] cloud-init[1957]: test_complete_sample_matches_expected_output (test_etl.PipelineTests.test_complete_sample_matches_expected_output) ... ok
-ok
+test_database_matches_json_and_replaces_prior_rows (test_etl.PipelineTests.test_database_matches_json_and_replaces_prior_rows) ... ok
 test_extract_reads_sample_fields (test_etl.PipelineTests.test_extract_reads_sample_fields) ... ok
 test_load_preserves_expected_fields_and_values (test_etl.PipelineTests.test_load_preserves_expected_fields_and_values) ... ok
 test_missing_negative_and_invalid_dates_are_rejected (test_etl.PipelineTests.test_missing_negative_and_invalid_dates_are_rejected) ... ok
