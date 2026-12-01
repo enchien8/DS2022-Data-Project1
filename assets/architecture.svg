@@ -1,15 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" role="img" aria-labelledby="title">
-<title id="title">Solar generation ETL architecture</title>
-<rect width="820" height="230" fill="#f8fafc"/>
-<rect x="164" y="21" width="493" height="159" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4"/>
-<g fill="#0f172a" font-family="sans-serif" font-size="14" text-anchor="middle">
-<text x="410" y="47" font-weight="bold">Docker container</text>
-<text x="76" y="92">Sample readings</text><text x="76" y="113">data/readings.csv</text>
-<text x="220" y="92">Extract</text><text x="220" y="113">Read CSV rows</text>
-<text x="409" y="92">Transform</text><text x="409" y="113">Validate and deduplicate</text><text x="409" y="134">Sum Wh by site/day</text>
-<text x="585" y="92">Load</text><text x="585" y="113">Write JSON</text><text x="585" y="134">Optional SQLite</text>
-<text x="737" y="92">Host output</text><text x="737" y="113">output/daily.json</text><text x="737" y="134">Optional daily.sqlite</text>
-<text x="165" y="157">CSV →</text><text x="312" y="157">Rows →</text><text x="510" y="157">Daily totals →</text><text x="660" y="157">JSON / SQLite →</text>
-<text x="410" y="208">Input is bundled in the image. Output is written through the /output bind mount.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="title desc">
+<title id="title">Solar generation ETL</title>
+<desc id="desc">A bundled CSV flows through extraction, transformation, and loading in Docker. The host keeps a JSON file and an optional SQLite database after the container exits.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0 0L10 5L0 10Z" fill="#2563eb"/>
+  </marker>
+</defs>
+<rect width="960" height="470" rx="24" fill="#f1f5f9"/>
+<g font-family="system-ui, sans-serif" fill="#0f172a">
+  <text x="40" y="50" font-size="29" font-weight="700">Solar generation ETL</text>
+  <text x="40" y="78" font-size="16" fill="#475569">From individual meter readings to daily totals by site</text>
+  <rect x="40" y="104" width="880" height="230" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <text x="64" y="137" font-size="15" font-weight="700" fill="#1e40af">DOCKER CONTAINER</text>
+  <g fill="#fff" stroke="#bfdbfe">
+    <rect x="64" y="178" width="166" height="122" rx="12"/>
+    <rect x="278" y="178" width="152" height="122" rx="12"/>
+    <rect x="478" y="178" width="192" height="122" rx="12"/>
+    <rect x="718" y="178" width="178" height="122" rx="12"/>
+  </g>
+  <g font-size="18" font-weight="700">
+    <text x="80" y="209">Bundled sample</text><text x="294" y="209">Extract</text>
+    <text x="494" y="209">Transform</text><text x="734" y="209">Load</text>
+  </g>
+  <g font-size="14" fill="#334155">
+    <text x="80" y="237">data/readings.csv</text><text x="80" y="260">Solar meter readings</text>
+    <text x="294" y="237">Read CSV rows</text><text x="294" y="260">Check required fields</text>
+    <text x="494" y="237">Validate and deduplicate</text><text x="494" y="260">Normalize site names</text><text x="494" y="283">Sum Wh by date and site</text>
+    <text x="734" y="237">Write JSON</text><text x="734" y="260">Optionally write SQLite</text>
+  </g>
+  <g stroke="#2563eb" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M230 239H271"/><path d="M430 239H471"/><path d="M670 239H711"/><path d="M807 300V382"/>
+  </g>
+  <g text-anchor="middle" fill="#1e40af" font-size="12" font-weight="600">
+    <text x="254" y="225">CSV</text><text x="454" y="225">Rows</text><text x="694" y="225">Totals</text>
+    <text x="746" y="359" text-anchor="end">JSON / SQLite via bind mount</text>
+  </g>
+  <rect x="40" y="384" width="880" height="62" rx="12" fill="#dcfce7" stroke="#86efac"/>
+  <text x="64" y="411" font-size="16" font-weight="700" fill="#14532d">HOST OUTPUT</text>
+  <text x="64" y="432" font-size="14" fill="#166534">output/daily.json and optional output/daily.sqlite remain after the container exits.</text>
 </g>
 </svg>
