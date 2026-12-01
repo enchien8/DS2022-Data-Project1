@@ -1,0 +1,9 @@
+reading_id,site,date,watt_hours
+R01,North,2026-10-01,1500
+R02,north,2026-10-01,250
+R02,north,2026-10-01,250
+R03,South,2026-10-01,1200
+R04,North,2026-10-02,900
+R05,South,2026-10-02,
+R06,South,2026-10-02,-50
+R07,South,2026-10-02,0

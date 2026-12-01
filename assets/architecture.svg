@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 230" role="img" aria-labelledby="title">
+<title id="title">Solar generation ETL architecture</title>
+<rect width="820" height="230" fill="#f8fafc"/>
+<rect x="164" y="21" width="493" height="159" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#0f172a" font-family="sans-serif" font-size="14" text-anchor="middle">
+<text x="410" y="47" font-weight="bold">Docker container</text>
+<text x="76" y="92">Sample readings</text><text x="76" y="113">data/readings.csv</text>
+<text x="220" y="92">Extract</text><text x="220" y="113">Read CSV rows</text>
+<text x="409" y="92">Transform</text><text x="409" y="113">Validate and deduplicate</text><text x="409" y="134">Sum Wh by site/day</text>
+<text x="585" y="92">Load</text><text x="585" y="113">Write JSON</text><text x="585" y="134">Optional SQLite</text>
+<text x="737" y="92">Host output</text><text x="737" y="113">output/daily.json</text><text x="737" y="134">Optional daily.sqlite</text>
+<text x="165" y="157">CSV →</text><text x="312" y="157">Rows →</text><text x="510" y="157">Daily totals →</text><text x="660" y="157">JSON / SQLite →</text>
+<text x="410" y="208">Input is bundled in the image. Output is written through the /output bind mount.</text>
+</g>
+</svg>
